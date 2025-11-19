@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Tahunan Bendahari DRAC UniMAP 2024/2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tambah plugin datalabels untuk memaparkan peratusan pada carta -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        .bar-chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto max-w-6xl px-4 py-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-center text-[#277DA1]">
+                Laporan Tahunan Bendahari 2024/2025
+            </h1>
+            <p class="text-xl text-center text-gray-600">Kelab Drone & RC UniMAP (DRAC)</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-6xl p-4 md:p-8">
+
+        <section id="gambaran-keseluruhan" class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">Gambaran Keseluruhan Kewangan (Anggaran Bajet)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center items-center">
+                    <h3 class="text-lg font-semibold text-gray-600 mb-2">Jumlah Peruntukan Diuruskan</h3>
+                    <p class="text-5xl font-bold text-[#277DA1]">RM 9,690.00</p>
+                    <p class="text-sm text-gray-500 mt-2">Bagi 4 aktiviti utama</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-center text-gray-600 mb-4">Pecahan Sumber Kewangan</h3>
+                    <div class="chart-container">
+                        <canvas id="sourcesChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4 text-center">Analisis menunjukkan keupayaan kelab mendapatkan dana dari pelbagai sumber, termasuk Vot Fakulti dan JHEP.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-center text-gray-600 mb-4">Perbelanjaan Mengikut Aktiviti</h3>
+                    <div class="chart-container">
+                        <canvas id="activitiesChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4 text-center">Perbelanjaan terbesar adalah untuk Pertandingan UROCK (62%), diikuti oleh Bootcamp (19%) dan Karnival Kerjaya (19%).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="perincian-aktiviti" class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">Perincian Perbelanjaan Mengikut Aktiviti</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                    <h3 class="text-xl font-bold text-center text-[#F3722C] mb-4">Karnival Kerjaya KPT</h3>
+                    <p class="text-center font-semibold text-2xl text-gray-800 mb-4">RM 1,820.00</p>
+                    <div class="chart-container" style="height: 250px; max-height: 250px;">
+                        <canvas id="careerFairChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4 flex-grow">Bajet untuk Karnival Kerjaya di MITEC tertumpu kepada logistik dan kebajikan peserta. Perbelanjaan terbesar (55%) adalah untuk elaun perjalanan 40 pelajar.</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                    <h3 class="text-xl font-bold text-center text-[#F8961E] mb-4">Leadership Bootcamp</h3>
+                    <p class="text-center font-semibold text-2xl text-gray-800 mb-4">RM 1,870.00</p>
+                    <div class="chart-container" style="height: 250px; max-height: 250px;">
+                        <canvas id="bootcampChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4 flex-grow">Bagi Bootcamp, perbelanjaan utama (43%) adalah untuk makan minum 80 peserta, diikuti rapat (37%) oleh sewaan peralatan simulator dan alat kawalan dron untuk latihan.</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                    <h3 class="text-xl font-bold text-center text-[#F94144] mb-4">Pertandingan UROCK</h3>
+                    <p class="text-center font-semibold text-2xl text-gray-800 mb-4">RM 6,000.00</p>
+                    <div class="chart-container" style="height: 250px; max-height: 250px;">
+                        <canvas id="urockChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4 flex-grow">UROCK merupakan aktiviti dengan bajet terbesar. 50% dana (RM 3,000) diperuntukkan untuk pembelian komponen robot & dron, manakala 33% untuk elaun & penginapan pelajar.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="analisis-perolehan" class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">Analisis Kaedah Perolehan & Pembayaran</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <p class="text-gray-600 text-center mb-4">Graf ini menunjukkan kaedah pembayaran yang digunakan untuk menguruskan peruntukan. Sebahagian besar dana diuruskan melalui Pesanan Belian (PO), sama ada dari Tabung MPP atau Vot 42 Fakulti.</p>
+                <div class="bar-chart-container">
+                    <canvas id="procurementChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="hala-tuju">
+            <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">Cabaran & Cadangan Sesi Baharu</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-[#F94144]">
+                    <h3 class="text-xl font-bold text-[#F94144] mb-3">Cabaran Dikenalpasti</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Proses Pesanan Belian (PO) yang memakan masa dan memerlukan perancangan awal yang teliti.</li>
+                        <li>Keperluan pengurusan dana yang berbeza bagi peruntukan Vot Fakulti dan kutipan yuran pelajar.</li>
+                        <li>Pengurusan tuntutan tunai bagi perbelanjaan seperti tol dan logistik segera.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-[#43AA8B]">
+                    <h3 class="text-xl font-bold text-[#43AA8B] mb-3">Cadangan Hala Tuju 2025/2026</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Menggiatkan usaha mencari **penajaan luar (korporat)** untuk mengurangkan kebergantungan kepada Vot Universiti.</li>
+                        <li>Mewajibkan penyediaan **Laporan Perbelanjaan Sebenar** selepas setiap aktiviti selesai untuk ketelusan dan audit.</li>
+                        <li>Menyediakan takwim kewangan kelab selari dengan takwim perolehan universiti untuk melancarkan proses PO.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-12 py-6">
+        <div class="container mx-auto max-w-6xl px-4 text-center">
+            <p>&copy; 2025 Kelab Drone & RC UniMAP (DRAC)</p>
+            <p class="text-sm text-gray-400">Laporan Tahunan Bendahari untuk Mesyuarat Agung Tahunan</p>
+        </div>
+    </footer>
+
+    <script>
+        // Daftar plugin datalabels secara global
+        Chart.register(ChartDataLabels);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const palette = {
+                red: '#F94144',
+                orange: '#F3722C',
+                darkOrange: '#F8961E',
+                yellow: '#F9C74F',
+                lightGreen: '#90BE6D',
+                green: '#43AA8B',
+                blue: '#277DA1',
+                teal: '#4D908E' 
+            };
+
+            function wrapLabels(label) {
+                if (typeof label === 'string' && label.length > 16) {
+                    const words = label.split(' ');
+                    let lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + word).length > 16) {
+                            if(currentLine.length > 0) lines.push(currentLine.trim());
+                            currentLine = word + ' ';
+                        } else {
+                            currentLine += word + ' ';
+                        }
+                    });
+                    if (currentLine.trim().length > 0) {
+                        lines.push(currentLine.trim());
+                    }
+                    return lines.length > 0 ? lines : label;
+                }
+                return label;
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            // Konfigurasi umum untuk semua carta Chart.js
+            const commonChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            };
+            
+            // Konfigurasi khusus untuk carta Pai/Donut (termasuk datalabels)
+            const commonPieOptions = {
+                ...commonChartOptions,
+                plugins: {
+                    ...commonChartOptions.plugins,
+                    legend: {
+                        position: 'right',
+                         labels: {
+                            font: {
+                                size: 11
+                            },
+                            boxWidth: 20
+                        }
+                    },
+                    datalabels: {
+                        color: '#ffffff',
+                        font: {
+                            weight: 'bold'
+                        },
+                        formatter: (value, ctx) => {
+                            let sum = 0;
+                            let dataArr = ctx.chart.data.datasets[0].data;
+                            dataArr.map(data => {
+                                sum += data;
+                            });
+                            let percentage = (value * 100 / sum).toFixed(1) + "%";
+                            // Tunjukkan Amaun (RM) dan Peratusan
+                            return `RM ${value.toLocaleString('en-US')} (${percentage})`; 
+                        }
+                    }
+                }
+            };
+
+            // ---- Carta 1: Pecahan Sumber Kewangan (Doughnut) ----
+            const sourcesCtx = document.getElementById('sourcesChart').getContext('2d');
+            new Chart(sourcesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        wrapLabels('JHEP/Alumni (PO MPP)'), 
+                        wrapLabels('Vot 42 (F.K.T.E)'), 
+                        wrapLabels('Yuran Pelajar / Vot 42')
+                    ],
+                    datasets: [{
+                        data: [3690, 4000, 2000],
+                        backgroundColor: [palette.blue, palette.green, palette.yellow],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: commonPieOptions
+            });
+
+            // ---- Carta 2: Perbelanjaan Mengikut Aktiviti (Doughnut) ----
+            const activitiesCtx = document.getElementById('activitiesChart').getContext('2d');
+            new Chart(activitiesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        wrapLabels('Karnival Kerjaya'), 
+                        wrapLabels('Leadership Bootcamp'), 
+                        wrapLabels('Pertandingan UROCK')
+                    ],
+                    datasets: [{
+                        data: [1820, 1870, 6000],
+                        backgroundColor: [palette.orange, palette.darkOrange, palette.red],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: commonPieOptions
+            });
+
+            // ---- Carta 3: Perincian Karnival Kerjaya (Pie) ----
+            const careerFairCtx = document.getElementById('careerFairChart').getContext('2d');
+            new Chart(careerFairCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Elaun Pelajar', 'Makan', 'Tol Bas'],
+                    datasets: [{
+                        data: [1000, 680, 140],
+                        backgroundColor: [palette.blue, palette.teal, palette.yellow],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: commonPieOptions
+            });
+
+            // ---- Carta 4: Perincian Leadership Bootcamp (Pie) ----
+            const bootcampCtx = document.getElementById('bootcampChart').getContext('2d');
+            new Chart(bootcampCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Makan', wrapLabels('Sewa Peralatan'), wrapLabels('Bayaran Pengajar'), wrapLabels('Banner/Pentadbiran')],
+                    datasets: [{
+                        data: [800, 700, 150, 220],
+                        backgroundColor: [palette.blue, palette.green, palette.yellow, palette.orange],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: commonPieOptions
+            });
+
+            // ---- Carta 5: Perincian Pertandingan UROCK (Pie) ----
+            const urockCtx = document.getElementById('urockChart').getContext('2d');
+            new Chart(urockCtx, {
+                type: 'pie',
+                data: {
+                    labels: [
+                        wrapLabels('Bahan Mentah (Komponen)'), 
+                        wrapLabels('Elaun/Penginapan Pelajar'), 
+                        wrapLabels('Logistik Bas (Pemandu/Tol)')
+                    ],
+                    datasets: [{
+                        data: [3000, 2000, 1000],
+                        backgroundColor: [palette.red, palette.darkOrange, palette.yellow],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: commonPieOptions
+            });
+
+            // ---- Carta 6: Analisis Kaedah Perolehan (Bar) ----
+            const procurementCtx = document.getElementById('procurementChart').getContext('2d');
+            new Chart(procurementCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabels('PO - Tabung MPP 6107'), 
+                        wrapLabels('PO - Vot 42 (Komponen)'), 
+                        wrapLabels('Yuran / Tuntutan Vot 42 (Elaun Pelajar)'), 
+                        wrapLabels('Tuntutan Vot 42 (Logistik Bas)')
+                    ],
+                    datasets: [{
+                        label: 'Amaun (RM)',
+                        data: [3690, 3000, 2000, 1000],
+                        backgroundColor: [
+                            palette.blue,
+                            palette.green,
+                            palette.yellow,
+                            palette.orange
+                        ],
+                        borderColor: [
+                            palette.blue,
+                            palette.green,
+                            palette.yellow,
+                            palette.orange
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        },
+                        // Tambah datalabels untuk Bar Chart (pilihan, memaparkan nilai amaun)
+                        datalabels: {
+                            anchor: 'end',
+                            align: 'right',
+                            color: '#4A5568',
+                            font: {
+                                weight: 'bold'
+                            },
+                            formatter: (value) => {
+                                return `RM ${value.toLocaleString('en-US')}`;
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Amaun (RM)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
